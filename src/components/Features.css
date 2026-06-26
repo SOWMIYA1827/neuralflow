@@ -1,0 +1,277 @@
+.features {
+  background: var(--color-bg);
+}
+
+.features__header {
+  text-align: center;
+  margin-bottom: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.features__subtitle {
+  text-align: center;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   BENTO GRID — Desktop
+   ============================================================ */
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 220px;
+  gap: var(--space-4);
+}
+
+.bento-card {
+  position: relative;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  overflow: hidden;
+  cursor: default;
+  /* Structural layout reflow: 300–400ms ease-in-out per spec */
+  transition: border-color var(--duration-layout) var(--ease-in-out),
+              box-shadow var(--duration-layout) var(--ease-in-out),
+              transform var(--duration-layout) var(--ease-in-out);
+}
+
+.bento-card--wide {
+  grid-column: span 2;
+}
+
+.bento-card--tall {
+  grid-row: span 2;
+}
+
+.bento-card--active {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-card), 0 0 36px rgba(108,71,255,0.18);
+  transform: translateY(-2px);
+}
+
+/* Inner glow */
+.bento-card__glow {
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(108,71,255,0.2) 0%, transparent 70%);
+  pointer-events: none;
+  /* Micro-interaction: 150–200ms ease-out per spec */
+  transition: opacity var(--duration-hover) var(--ease-out),
+              transform var(--duration-hover) var(--ease-out);
+  opacity: 0;
+}
+
+.bento-card--active .bento-card__glow {
+  opacity: 1;
+}
+
+.bento-card__icon {
+  flex-shrink: 0;
+  margin-bottom: var(--space-1);
+}
+
+.bento-card__tag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: var(--color-primary-dim);
+  border: 1px solid rgba(108,71,255,0.2);
+  padding: 3px 8px;
+  border-radius: 100px;
+  width: fit-content;
+}
+
+.bento-card__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.25;
+  margin-top: var(--space-1);
+}
+
+.bento-card__desc {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.bento-card__detail {
+  font-size: 0.8125rem;
+  color: var(--color-accent);
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(6px);
+  /* Micro-interaction: 150–200ms ease-out */
+  transition: opacity var(--duration-hover) var(--ease-out),
+              transform var(--duration-hover) var(--ease-out);
+}
+
+.bento-card--active .bento-card__detail {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover state for non-active (micro-interaction 150–200ms) */
+.bento-card:hover:not(.bento-card--active) {
+  border-color: var(--color-border);
+  transition-duration: var(--duration-hover);
+}
+
+/* ============================================================
+   ACCORDION — Mobile
+   Structural layout: 300–400ms ease-in-out per spec
+   ============================================================ */
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.accordion-item {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  /* Structural reflow: 300–400ms ease-in-out */
+  transition: border-color var(--duration-layout) var(--ease-in-out),
+              box-shadow var(--duration-layout) var(--ease-in-out);
+}
+
+.accordion-item--open {
+  border-color: var(--color-border);
+  box-shadow: 0 0 24px rgba(108,71,255,0.12);
+}
+
+.accordion-item__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  text-align: left;
+  color: var(--color-text-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  /* Micro-interaction: 150–200ms ease-out */
+  transition: background-color var(--duration-hover) var(--ease-out);
+}
+
+.accordion-item__trigger:hover {
+  background-color: rgba(255,255,255,0.02);
+}
+
+.accordion-item__icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.accordion-item__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.accordion-item__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  flex: 1;
+}
+
+.accordion-item__tag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: var(--color-primary-dim);
+  padding: 3px 8px;
+  border-radius: 100px;
+  flex-shrink: 0;
+}
+
+.accordion-item__chevron {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  /* Micro-interaction: 150–200ms ease-out */
+  transition: transform var(--duration-hover) var(--ease-out),
+              color var(--duration-hover) var(--ease-out);
+}
+
+.accordion-item--open .accordion-item__chevron {
+  transform: rotate(180deg);
+  color: var(--color-primary);
+}
+
+/* Panel height animation — native CSS max-height trick, no JS animation */
+.accordion-item__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  /* Structural layout: 350ms ease-in-out per spec */
+  transition: grid-template-rows 350ms var(--ease-in-out);
+}
+
+.accordion-item--open .accordion-item__panel {
+  grid-template-rows: 1fr;
+}
+
+.accordion-item__content {
+  overflow: hidden;
+  padding: 0 var(--space-5);
+  /* Micro-interaction: 150–200ms ease-out on opacity */
+  opacity: 0;
+  transition: opacity var(--duration-hover) var(--ease-out) 80ms,
+              padding 350ms var(--ease-in-out);
+}
+
+.accordion-item--open .accordion-item__content {
+  padding: 0 var(--space-5) var(--space-5);
+  opacity: 1;
+}
+
+.accordion-item__desc {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-3);
+}
+
+.accordion-item__detail {
+  font-size: 0.8125rem;
+  color: var(--color-accent);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   Tablet breakpoint — 2-col bento
+   ============================================================ */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 240px;
+  }
+
+  .bento-card--wide {
+    grid-column: span 2;
+  }
+}
